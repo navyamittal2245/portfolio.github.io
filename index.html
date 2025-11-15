@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Navya Mittal — Portfolio</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: hsl(323, 83%, 53%);
+      --primary-dark: hsl(310, 76%, 48%);
+      --secondary: hsl(319, 85%, 68%);
+      --accent: hwb(278 20% 3%);
+      --light: #f8fafc;
+      --dark: #de178e;
+      --gray: #99b6f0;
+      --card-bg: #ffffff;
+      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+      --transition: all 0.3s ease;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      color: var(--dark);
+      background-color: var(--light);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Header */
+    .site-header {
+      background-color: var(--card-bg);
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 1.5rem;
+    }
+
+    .brand h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .muted {
+      color: var(--secondary);
+      font-size: 0.875rem;
+    }
+
+    .main-nav {
+      display: flex;
+      gap: 2rem;
+    }
+
+    .main-nav a {
+      text-decoration: none;
+      color: var(--dark);
+      font-weight: 500;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .main-nav a:hover {
+      color: var(--primary);
+    }
+
+    .main-nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background-color: var(--primary);
+      transition: var(--transition);
+    }
+
+    .main-nav a:hover::after {
+      width: 100%;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--dark);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 5rem 0;
+      background: linear-gradient(135deg, hsl(300, 83%, 77%) 0%, hsl(310, 79%, 78%) 100%);
+    }
+
+    .hero-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 3rem;
+    }
+
+    .hero-text {
+      flex: 1;
+    }
+
+    .hero-text h2 {
+      font-size: 3rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      line-height: 1.2;
+    }
+
+    .accent {
+      color: var(--accent);
+    }
+
+    .hero-text p {
+      font-size: 1.25rem;
+      color: var(--secondary);
+      margin-bottom: 2rem;
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 1.5rem;
+      background-color: var(--primary);
+      color: white;
+      text-decoration: none;
+      border-radius: 0.5rem;
+      font-weight: 600;
+      transition: var(--transition);
+      border: 2px solid var(--primary);
+    }
+
+    .btn:hover {
+      background-color: var(--primary-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    }
+
+    .btn.secondary {
+      background-color: transparent;
+      color: var(--primary);
+    }
+
+    .btn.secondary:hover {
+      background-color: var(--primary);
+      color: white;
+    }
+
+    .hero-image {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+    }
+
+    .hero-image img {
+      max-width: 100%;
+      border-radius: 1rem;
+      box-shadow: var(--shadow);
+    }
+
+    /* Sections */
+    .section {
+      padding: 5rem 0;
+    }
+
+    .section.dim {
+      background-color: hsl(322, 82%, 69%);
+    }
+
+    .section-title {
+      font-size: 2.25rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 3rem;
+      position: relative;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 4px;
+      background-color: var(--accent);
+      border-radius: 2px;
+    }
+
+    /* Cards */
+    .card {
+      background-color: var(--card-bg);
+      border-radius: 1rem;
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+    }
+
+    .about-card {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .meta-list {
+      list-style: none;
+      margin-top: 1.5rem;
+    }
+
+    .meta-list li {
+      margin-bottom: 0.75rem;
+    }
+
+    .meta-list a {
+      color: var(--primary);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .meta-list a:hover {
+      text-decoration: underline;
+    }
+
+    /* Grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .grid-2 h4 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      color: var(--primary);
+    }
+
+    .grid-2 ul {
+      list-style-position: inside;
+    }
+
+    .grid-2 li {
+      margin-bottom: 0.5rem;
+    }
+
+    .skills-list {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .skills-list li {
+      background-color: var(--primary);
+      color: white;
+      padding: 0.5rem 1rem;
+      border-radius: 2rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+
+    /* Projects */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .project {
+      background-color: var(--card-bg);
+      border-radius: 1rem;
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+    }
+
+    .project h4 {
+      font-size: 1.25rem;
+      margin-bottom: 1rem;
+      color: var(--primary);
+    }
+
+    .project p {
+      color: var(--secondary);
+      margin-bottom: 1.5rem;
+      flex-grow: 1;
+    }
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+
+    .project-link:hover {
+      gap: 0.75rem;
+    }
+
+    /* Contact */
+    .contact-list {
+      list-style: none;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .contact-list li {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem;
+      background-color: var(--card-bg);
+      margin-bottom: 1rem;
+      border-radius: 0.5rem;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+    }
+
+    .contact-list li:hover {
+      transform: translateX(5px);
+    }
+
+    .contact-list a {
+      color: var(--primary);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .contact-list a:hover {
+      text-decoration: underline;
+    }
+
+    /* Footer */
+    .site-footer {
+      background-color: var(--dark);
+      color: white;
+      padding: 2rem 0;
+      text-align: center;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero-inner {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .hero-text h2 {
+        font-size: 2.25rem;
+      }
+
+      .cta-row {
+        justify-content: center;
+      }
+
+      .main-nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background-color: var(--card-bg);
+        flex-direction: column;
+        padding: 1rem;
+        box-shadow: var(--shadow);
+        gap: 1rem;
+      }
+
+      .main-nav.active {
+        display: flex;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <h1>Navya Mittal</h1>
+        <p class="muted">25/A04/031</p>
+      </div>
+      <nav class="main-nav" id="main-nav">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Open menu">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <h2>Hello — I'm <span class="accent">Navya Mittal</span></h2>
+          <p>I build clean, responsive web pages and small apps. I enjoy practical problem solving and neat interfaces.</p>
+          <div class="cta-row">
+            <a class="btn" href="#projects">View Projects</a>
+            <a class="btn secondary" href="mailto:navyamittal2245@gmail.com">Email Me</a>
+          </div>
+        </div>
+        <div class="hero-image">
+          <img src="assets/navya photo 2.jpg" alt="Navya — profile placeholder">
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="container">
+        <h3 class="section-title">About Me</h3>
+        <div class="card about-card">
+          <p>I am a motivated learner with a focus on software development, particularly C++ and frontend web technologies. I like building focused, minimal interfaces and writing clear, maintainable code.</p>
+          <ul class="meta-list">
+            <li><strong>Email:</strong> <a href="mailto:navyamittal2245@gmail.com">navyamittal2245@gmail.com</a></li>
+            <li><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/navya-mittal-987984326/">linkedin.com</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="section dim">
+      <div class="container">
+        <h3 class="section-title">Education & Skills</h3>
+        <div class="grid-2">
+          <div>
+            <h4>Education</h4>
+            <ul>
+              <li>Diploma / Degree — B.Tech Computer Science and Engineering</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Skills</h4>
+            <ul class="skills-list">
+              <li>HTML & CSS</li>
+              <li>Python</li>
+              <li>C++</li>
+              <li>C</li>
+              <li>Git</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section">
+      <div class="container">
+        <h3 class="section-title">Projects</h3>
+        <div class="projects-grid">
+          <article class="project">
+            <h4>INTRODUCTION</h4>
+            <p>To create a feed-back form </p>
+            <a href="https://navyamittal2245.github.io/feedbackforms.github.io/" class="project-link" target="_blank">
+              View Project <i class="fas fa-external-link-alt"></i>
+            </a>
+          </article>
+          <article class="project">
+            <h4>TIMETABLE</h4>
+            <p>Demonstrating the use of html table and creating my timetable </p>
+            <a href="https://navyamittal2245.github.io/timetables.github.io/" class="project-link" target="_blank">
+              View Project <i class="fas fa-external-link-alt"></i>
+            </a>
+          </article>
+          <article class="project">
+            <h4>PROFILE CARD</h4>
+            <p>Apply CSS Box Model to design a profile card </p>
+            <a href="https://navyamittal2245.github.io/profilecard.github.io/" class="project-link" target="_blank">
+              View Project <i class="fas fa-external-link-alt"></i>
+            </a>
+          </article>
+         
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section dim">
+      <div class="container">
+        <h3 class="section-title">Contact</h3>
+        <ul class="contact-list">
+          <li>
+            <i class="fas fa-envelope"></i>
+            <div>
+              <strong>Email:</strong> 
+              <a href="mailto:navyamittal2245@gmail.com" target="_blank" rel="noopener noreferrer">navyamittal2245@gmail.com</a>
+            </div>
+          </li>
+          <li>
+            <i class="fab fa-linkedin"></i>
+            <div>
+              <strong>LinkedIn:</strong> 
+              <a href="https://www.linkedin.com/in/navya-mittal-987984326/" target="_blank" rel="noopener noreferrer">linkedin.com/in/navya-mittal-987984326/</a>
+            </div>
+          </li>
+          <li>
+            <i class="fab fa-github"></i>
+            <div>
+              <strong>GitHub:</strong> 
+              <a href="https://github.com/navyamittal2245" target="_blank" rel="noopener noreferrer">github.com/navyamittal2245</a>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> Navya mittal - 25/A04/031</p>
+    </div>
+  </footer>
+
+  <script>
+    // Set current year in footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+    
+    // Mobile menu toggle
+    const menuToggle = document.getElementById('menu-toggle');
+    const mainNav = document.getElementById('main-nav');
+    
+    menuToggle.addEventListener('click', () => {
+      mainNav.classList.toggle('active');
+    });
+    
+    // Smooth scrolling for navigation links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        
+        const targetId = this.getAttribute('href');
+        if (targetId === '#') return;
+        
+        const targetElement = document.querySelector(targetId);
+        if (targetElement) {
+          window.scrollTo({
+            top: targetElement.offsetTop - 80,
+            behavior: 'smooth'
+          });
+          
+          // Close mobile menu if open
+          mainNav.classList.remove('active');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
